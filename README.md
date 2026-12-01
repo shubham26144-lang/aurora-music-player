@@ -1,5 +1,7 @@
 # Aurora — Premium Music Player
 
+**Live app: https://shubham26144-lang.github.io/aurora-music-player/** — open it in Chrome or Edge and press play. The mic and “Hi Aurora” wake word need that HTTPS link (or localhost) and microphone permission.
+
 A responsive, premium-looking music player built with **vanilla HTML, CSS and JavaScript** — no frameworks, no build step.
 
 ![status](https://img.shields.io/badge/status-live-8b5cf6) ![stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-f472b6)
