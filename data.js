@@ -1,7 +1,9 @@
 /* Aurora — track catalogue.
- * Audio: royalty-free demo tracks from SoundHelix (https://www.soundhelix.com).
- * Cover art is generated in CSS from the `c1` / `c2` gradient stops.
- * `category` groups the regional sections on the library page.
+ *
+ * Every song has its own audio file in assets/audio/ (clips cut from the
+ * royalty-free SoundHelix catalogue, normalized and encoded locally) so the
+ * track you tap is always the track you hear.
+ * Cover art lives in assets/covers/ — each song has its own image.
  */
 window.CATEGORIES = [
   { id: 'bollywood', name: 'Bollywood songs', tagline: 'Filmy melodies, love songs & dance numbers' },
@@ -21,7 +23,8 @@ window.CATALOG = [
     year: 2026,
     c1: '#6d28d9',
     c2: '#f472b6',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+    art: 'assets/covers/track-1.jpg',
+    src: 'assets/audio/track-1.mp3'
   },
   {
     id: 'track-2',
@@ -32,7 +35,8 @@ window.CATALOG = [
     year: 2025,
     c1: '#0ea5e9',
     c2: '#8b5cf6',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+    art: 'assets/covers/track-2.jpg',
+    src: 'assets/audio/track-2.mp3'
   },
   {
     id: 'track-3',
@@ -43,7 +47,8 @@ window.CATALOG = [
     year: 2024,
     c1: '#f59e0b',
     c2: '#ef4444',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+    art: 'assets/covers/track-3.jpg',
+    src: 'assets/audio/track-3.mp3'
   },
   {
     id: 'track-4',
@@ -54,7 +59,8 @@ window.CATALOG = [
     year: 2026,
     c1: '#2563eb',
     c2: '#22d3ee',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+    art: 'assets/covers/track-4.jpg',
+    src: 'assets/audio/track-4.mp3'
   },
   {
     id: 'track-5',
@@ -65,7 +71,8 @@ window.CATALOG = [
     year: 2023,
     c1: '#4c1d95',
     c2: '#0f766e',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
+    art: 'assets/covers/track-5.jpg',
+    src: 'assets/audio/track-5.mp3'
   },
   {
     id: 'track-6',
@@ -76,7 +83,8 @@ window.CATALOG = [
     year: 2026,
     c1: '#d946ef',
     c2: '#f97316',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
+    art: 'assets/covers/track-6.jpg',
+    src: 'assets/audio/track-6.mp3'
   },
   {
     id: 'track-7',
@@ -87,7 +95,8 @@ window.CATALOG = [
     year: 2024,
     c1: '#38bdf8',
     c2: '#a78bfa',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
+    art: 'assets/covers/track-7.jpg',
+    src: 'assets/audio/track-7.mp3'
   },
   {
     id: 'track-8',
@@ -98,7 +107,8 @@ window.CATALOG = [
     year: 2022,
     c1: '#94a3b8',
     c2: '#6d28d9',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+    art: 'assets/covers/track-8.jpg',
+    src: 'assets/audio/track-8.mp3'
   },
   {
     id: 'track-9',
@@ -109,7 +119,8 @@ window.CATALOG = [
     year: 2025,
     c1: '#0d9488',
     c2: '#60a5fa',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3'
+    art: 'assets/covers/track-9.jpg',
+    src: 'assets/audio/track-9.mp3'
   },
   {
     id: 'track-10',
@@ -120,7 +131,8 @@ window.CATALOG = [
     year: 2026,
     c1: '#be185d',
     c2: '#7c3aed',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'
+    art: 'assets/covers/track-10.jpg',
+    src: 'assets/audio/track-10.mp3'
   },
   {
     id: 'track-11',
@@ -131,7 +143,8 @@ window.CATALOG = [
     year: 2025,
     c1: '#1e3a8a',
     c2: '#2dd4bf',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3'
+    art: 'assets/covers/track-11.jpg',
+    src: 'assets/audio/track-11.mp3'
   },
   {
     id: 'track-12',
@@ -142,7 +155,8 @@ window.CATALOG = [
     year: 2026,
     c1: '#7c3aed',
     c2: '#22c55e',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3'
+    art: 'assets/covers/track-12.jpg',
+    src: 'assets/audio/track-12.mp3'
   },
 
   /* ------------------------------ bollywood ----------------------------- */
@@ -156,7 +170,8 @@ window.CATALOG = [
     category: 'bollywood',
     c1: '#f43f5e',
     c2: '#f59e0b',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3'
+    art: 'assets/covers/bol-1.jpg',
+    src: 'assets/audio/bol-1.mp3'
   },
   {
     id: 'bol-2',
@@ -168,7 +183,8 @@ window.CATALOG = [
     category: 'bollywood',
     c1: '#a21caf',
     c2: '#f472b6',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+    art: 'assets/covers/bol-2.jpg',
+    src: 'assets/audio/bol-2.mp3'
   },
   {
     id: 'bol-3',
@@ -180,7 +196,8 @@ window.CATALOG = [
     category: 'bollywood',
     c1: '#4c1d95',
     c2: '#f97316',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
+    art: 'assets/covers/bol-3.jpg',
+    src: 'assets/audio/bol-3.mp3'
   },
   {
     id: 'bol-4',
@@ -192,7 +209,8 @@ window.CATALOG = [
     category: 'bollywood',
     c1: '#be123c',
     c2: '#7c3aed',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3'
+    art: 'assets/covers/bol-4.jpg',
+    src: 'assets/audio/bol-4.mp3'
   },
 
   /* ------------------------------- haryanvi ----------------------------- */
@@ -206,7 +224,8 @@ window.CATALOG = [
     category: 'haryanvi',
     c1: '#ea580c',
     c2: '#facc15',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3'
+    art: 'assets/covers/har-1.jpg',
+    src: 'assets/audio/har-1.mp3'
   },
   {
     id: 'har-2',
@@ -218,7 +237,8 @@ window.CATALOG = [
     category: 'haryanvi',
     c1: '#15803d',
     c2: '#facc15',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+    art: 'assets/covers/har-2.jpg',
+    src: 'assets/audio/har-2.mp3'
   },
   {
     id: 'har-3',
@@ -230,7 +250,8 @@ window.CATALOG = [
     category: 'haryanvi',
     c1: '#b91c1c',
     c2: '#f59e0b',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
+    art: 'assets/covers/har-3.jpg',
+    src: 'assets/audio/har-3.mp3'
   },
   {
     id: 'har-4',
@@ -242,7 +263,8 @@ window.CATALOG = [
     category: 'haryanvi',
     c1: '#7c2d12',
     c2: '#f59e0b',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'
+    art: 'assets/covers/har-4.jpg',
+    src: 'assets/audio/har-4.mp3'
   },
 
   /* ------------------------------- bhojpuri ----------------------------- */
@@ -256,7 +278,8 @@ window.CATALOG = [
     category: 'bhojpuri',
     c1: '#0d9488',
     c2: '#f59e0b',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3'
+    art: 'assets/covers/bho-1.jpg',
+    src: 'assets/audio/bho-1.mp3'
   },
   {
     id: 'bho-2',
@@ -268,7 +291,8 @@ window.CATALOG = [
     category: 'bhojpuri',
     c1: '#db2777',
     c2: '#f59e0b',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+    art: 'assets/covers/bho-2.jpg',
+    src: 'assets/audio/bho-2.mp3'
   },
   {
     id: 'bho-3',
@@ -280,7 +304,8 @@ window.CATALOG = [
     category: 'bhojpuri',
     c1: '#ca8a04',
     c2: '#ea580c',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+    art: 'assets/covers/bho-3.jpg',
+    src: 'assets/audio/bho-3.mp3'
   },
   {
     id: 'bho-4',
@@ -292,7 +317,8 @@ window.CATALOG = [
     category: 'bhojpuri',
     c1: '#c026d3',
     c2: '#facc15',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3'
+    art: 'assets/covers/bho-4.jpg',
+    src: 'assets/audio/bho-4.mp3'
   },
 
   /* -------------------------------- punjabi ----------------------------- */
@@ -306,7 +332,8 @@ window.CATALOG = [
     category: 'punjabi',
     c1: '#0ea5e9',
     c2: '#22c55e',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3'
+    art: 'assets/covers/pun-1.jpg',
+    src: 'assets/audio/pun-1.mp3'
   },
   {
     id: 'pun-2',
@@ -318,7 +345,8 @@ window.CATALOG = [
     category: 'punjabi',
     c1: '#f59e0b',
     c2: '#dc2626',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3'
+    art: 'assets/covers/pun-2.jpg',
+    src: 'assets/audio/pun-2.mp3'
   },
   {
     id: 'pun-3',
@@ -330,7 +358,8 @@ window.CATALOG = [
     category: 'punjabi',
     c1: '#7c3aed',
     c2: '#22d3ee',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+    art: 'assets/covers/pun-3.jpg',
+    src: 'assets/audio/pun-3.mp3'
   },
   {
     id: 'pun-4',
@@ -342,6 +371,7 @@ window.CATALOG = [
     category: 'punjabi',
     c1: '#be185d',
     c2: '#fb923c',
-    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
+    art: 'assets/covers/pun-4.jpg',
+    src: 'assets/audio/pun-4.mp3'
   }
 ];

@@ -10,7 +10,8 @@ A responsive, premium-looking music player built with **vanilla HTML, CSS and Ja
 - **Queue modes** — shuffle and repeat (`off` / `all` / `one`).
 - **Full-screen Now Playing page** — tap the song that is currently playing (list row, language card or the player artwork) and it opens with that song's artwork blurred across the background, big cover, tags, scrubber, transport controls, volume and an “Up next” queue. Close with the chevron or `Esc`.
 - **Language sections** — Bollywood, Haryanvi, Bhojpuri and Punjabi rows, each with four songs, a heart on every cover and a “Play all” button.
-- **28-track catalogue** ready to play, with generated gradient cover art.
+- **28-track catalogue**, every song with its own audio file and its own cover artwork — the song you tap is always the song you hear.
+- **Artwork everywhere** — covers in the list, cards, hero, player bar and a full-bleed blurred artwork background on the Now Playing page.
 - **Dynamic song listing** — search by title, artist, album or genre; “Play all” and “Shuffle” actions.
 - **Favorites category** — heart any track, persisted in `localStorage`, with its own view.
 - **Recently played** — listening history ordered newest first.
@@ -38,15 +39,18 @@ Then open <http://localhost:5500>.
 ## Project structure
 
 ```
-index.html   markup + inline SVG icon sprite (player bar, Now Playing page)
-styles.css   design system, layout, language sections and responsive rules
-data.js      the track catalogue + language categories
-app.js       player engine, state, rendering, favorites, tracking, imports
+index.html            markup + inline SVG icon sprite (player bar, Now Playing page)
+styles.css            design system, layout, language sections and responsive rules
+data.js               the track catalogue + language categories
+app.js                player engine, state, rendering, favorites, tracking, imports
+assets/audio/*.mp3    28 unique song files (one per track)
+assets/covers/*.jpg   28 song artworks used for covers + now-playing background
 ```
 
 ## Notes
 
-- Demo audio is streamed from [SoundHelix](https://www.soundhelix.com) (royalty-free) and needs an internet connection. The regional songs are demo entries with original titles/artists; the free audio pool is shared across some of them.
-- Cover art is generated from gradients, so the Now Playing background uses the song's own artwork colours.
+- Audio ships with the app: each of the 28 tracks has its own normalized clip in `assets/audio/`, cut from the royalty-free [SoundHelix](https://www.soundhelix.com) catalogue. No two songs share the same file, and playback works offline.
+- Song titles, artists and albums are original demo content; the artwork in `assets/covers/` was generated for each track.
+- Imported local files are stored in IndexedDB and use a gradient cover with their initials, since they have no artwork.
 - Favorites, play counts and listening time live in `localStorage`; imported audio files are stored in IndexedDB on your device only.
 - Keyboard shortcuts: `Space` play/pause, `←/→` seek 5s, `↑/↓` volume, `M` mute, `N` next, `P` previous, `/` search.

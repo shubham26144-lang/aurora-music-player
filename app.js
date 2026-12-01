@@ -25,6 +25,29 @@
     const m = Math.round((total % 3600) / 60);
     return h ? `${h}h ${m}m` : `${m}m`;
   };
+  const artMarkup = (track, fallbackClass = '') => (track.art
+    ? `<img class="art-img" src="${track.art}" alt="" loading="lazy" decoding="async">`
+    : `<span class="${fallbackClass}">${esc(initialsOf(track))}</span>`);
+
+  const paintArt = (el, track) => {
+    if (!el) return;
+    let img = el.querySelector('img.art-img');
+    if (track && track.art) {
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'art-img';
+        img.alt = '';
+        img.loading = 'lazy';
+        el.prepend(img);
+      }
+      if (img.getAttribute('src') !== track.art) img.src = track.art;
+      el.classList.add('has-art');
+    } else {
+      if (img) img.remove();
+      el.classList.remove('has-art');
+    }
+  };
+
   const initialsOf = (track) => {
     const words = String(track.title || '?').replace(/[^\p{L}\p{N} ]/gu, ' ').trim().split(/\s+/);
     return ((words[0] || '?')[0] + (words[1] ? words[1][0] : '')).toUpperCase();
@@ -144,7 +167,7 @@
           <span class="lead-play">${icon(isCurrent && state.playing ? 'pause' : 'play')}</span>
           <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
-        <div class="art" style="--c1:${track.c1};--c2:${track.c2}"><span>${esc(initialsOf(track))}</span></div>
+        <div class="art ${track.art ? 'has-art' : ''}" style="--c1:${track.c1};--c2:${track.c2}">${artMarkup(track)}</div>
         <div class="track-meta">
           <span class="track-title">${esc(track.title)}</span>
           <span class="track-sub">${esc(track.artist)}${track.album ? ' · ' + esc(track.album) : ''}${track.local ? ' · local file' : ''}</span>
@@ -204,8 +227,8 @@
     const isFav = state.favorites.has(featured.id);
     const isCurrent = state.currentId === featured.id;
     $('#hero').innerHTML = `
-      <div class="hero-art" style="--c1:${featured.c1};--c2:${featured.c2}">
-        <span class="hero-initials">${esc(initialsOf(featured))}</span>
+      <div class="hero-art ${featured.art ? 'has-art' : ''}" style="--c1:${featured.c1};--c2:${featured.c2}">
+        ${artMarkup(featured, 'hero-initials')}
       </div>
       <div class="hero-text">
         <span class="eyebrow">Featured · ${esc(featured.genre || 'New release')}</span>
@@ -249,8 +272,8 @@
     return `
       <article class="card ${isCurrent ? 'is-current' : ''}" data-id="${track.id}" tabindex="0" role="button"
                aria-label="${esc(track.title)} by ${esc(track.artist)}">
-        <div class="card-art" style="--c1:${track.c1};--c2:${track.c2}">
-          <span class="card-initials">${esc(initialsOf(track))}</span>
+        <div class="card-art ${track.art ? 'has-art' : ''}" style="--c1:${track.c1};--c2:${track.c2}">
+          ${artMarkup(track, 'card-initials')}
           <span class="card-play">${icon(isCurrent && state.playing ? 'pause' : 'play')}</span>
           <button class="fav card-fav ${isFav ? 'is-fav' : ''}" data-fav="${track.id}"
                   aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}">
@@ -334,6 +357,7 @@
     $('#npInitials').textContent = track ? initialsOf(track) : '—';
     $('#npArt').style.setProperty('--c1', track ? track.c1 : '#8b5cf6');
     $('#npArt').style.setProperty('--c2', track ? track.c2 : '#f472b6');
+    paintArt($('#npArt'), track);
 
     const favBtn = $('#npFav');
     favBtn.disabled = !track;
@@ -586,6 +610,8 @@
     $('#nowBg').style.setProperty('--c1', track.c1);
     $('#nowBg').style.setProperty('--c2', track.c2);
     $('#nowInitials').textContent = initialsOf(track);
+    paintArt($('#nowArt'), track);
+    $('#nowBg').style.backgroundImage = track.art ? `url("${track.art}")` : '';
     $('#nowAlbum').textContent = track.album || 'Single';
     $('#nowTitle').textContent = track.title;
     $('#nowArtist').textContent = track.artist;
@@ -610,7 +636,7 @@
     $('#nowQueue').innerHTML = nextTracks(3)
       .map((t) => `
         <button class="q-item" data-id="${t.id}">
-          <span class="q-art" style="--c1:${t.c1};--c2:${t.c2}">${esc(initialsOf(t))}</span>
+          <span class="q-art ${t.art ? 'has-art' : ''}" style="--c1:${t.c1};--c2:${t.c2}">${artMarkup(t)}</span>
           <span class="q-meta"><strong>${esc(t.title)}</strong><small>${esc(t.artist)}</small></span>
           <span class="q-play">${icon('play')}</span>
         </button>`)

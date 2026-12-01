@@ -738,6 +738,27 @@ body.is-playing .np-pulse { animation: pulse 2.6s ease-out infinite; }
 .card-sub { font-size: 11.5px; color: var(--muted-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ==========================================================================
+   Cover art images
+   ========================================================================== */
+.art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  border-radius: inherit;
+}
+.art, .card-art, .hero-art, .now-art, .np-art, .q-art { position: relative; }
+.q-art { overflow: hidden; }
+.has-art > span { display: none; }
+.art.has-art::after { opacity: 0.3; }
+.card-art.has-art::before { opacity: 0.55; }
+.np-art.has-art::after { opacity: 0.35; }
+.hero-art.has-art::before { opacity: 0.5; }
+.now-art.has-art::after { opacity: 0; }
+
+/* ==========================================================================
    Now playing page
    ========================================================================== */
 body.now-open { overflow: hidden; }
@@ -751,11 +772,14 @@ body.now-open { overflow: hidden; }
 
 .now-bg {
   position: absolute; inset: -15%;
-  background: linear-gradient(150deg, var(--c1, #8b5cf6), var(--c2, #f472b6));
-  filter: blur(80px) saturate(1.25);
-  transform: scale(1.12);
-  opacity: 0.9;
-  transition: background 0.5s;
+  background-color: var(--c1, #8b5cf6);
+  background-image: linear-gradient(150deg, var(--c1, #8b5cf6), var(--c2, #f472b6));
+  background-size: cover;
+  background-position: center;
+  filter: blur(74px) saturate(1.2) brightness(0.9);
+  transform: scale(1.14);
+  opacity: 0.92;
+  transition: background-image 0.4s, background-color 0.4s;
 }
 .now-scrim {
   position: absolute; inset: 0;
