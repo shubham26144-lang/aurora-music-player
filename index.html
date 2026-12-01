@@ -32,6 +32,7 @@
     <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 3.8h2v16.4H4V3.8Zm4 0h2v16.4H8V3.8Zm5.1.5 1.9-.5 3.9 15.6-1.9.5L13.1 4.3Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 1 1 0 17.2 8.6 8.6 0 0 1 0-17.2Zm0 2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm-.9 2.4h1.8v5l3.3 2-1 1.6-4.1-2.5V7.8Z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 13.5h3.2V20H4v-6.5Zm6.4-9.5h3.2v16h-3.2V4Zm6.4 5h3.2V20h-3.2V9Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M12 15.2 5.1 8.3l1.5-1.5L12 12.2l5.4-5.4 1.5 1.5-6.9 6.9Z"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9.5 3.5h5l.6 1.5H19v2H5v-2h3.9l.6-1.5ZM6.5 8.5h11l-.8 11.2a1.6 1.6 0 0 1-1.6 1.5H8.9a1.6 1.6 0 0 1-1.6-1.5L6.5 8.5Zm3.2 2.2.3 7.8h1.6l-.3-7.8H9.7Zm4.4 0-.3 7.8h1.6l.3-7.8h-1.6Z"/></symbol>
   </svg>
 
@@ -75,7 +76,8 @@
       </div>
 
       <div class="side-hint">
-        <kbd>Space</kbd> play / pause &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> seek
+        <kbd>Space</kbd> play / pause &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> seek<br />
+        Tap the playing song to open the full player.
       </div>
     </aside>
 
@@ -94,6 +96,8 @@
       </header>
 
       <section class="hero" id="hero" aria-label="Featured track"></section>
+
+      <section class="categories" id="categories" aria-label="Browse by language"></section>
 
       <section class="content">
         <div class="section-head">
@@ -165,6 +169,59 @@
     <button class="mnav-item" data-view="recent"><svg class="icon"><use href="#i-clock"></use></svg><span>Recent</span></button>
     <button class="mnav-item" id="mAddBtn"><svg class="icon"><use href="#i-plus"></use></svg><span>Add</span></button>
   </nav>
+
+  <div class="now" id="nowPlaying" role="dialog" aria-modal="true" aria-label="Now playing" aria-hidden="true">
+    <div class="now-bg" id="nowBg" style="--c1:#8b5cf6;--c2:#f472b6"></div>
+    <div class="now-scrim"></div>
+    <div class="now-inner">
+      <header class="now-top">
+        <button class="icon-btn now-close" id="nowClose" aria-label="Close now playing">
+          <svg class="icon"><use href="#i-chevron-down"></use></svg>
+        </button>
+        <span class="now-eyebrow">Now playing</span>
+        <span class="now-top-spacer" aria-hidden="true"></span>
+      </header>
+
+      <div class="now-body">
+        <div class="now-art" id="nowArt" style="--c1:#8b5cf6;--c2:#f472b6">
+          <span class="now-initials" id="nowInitials">—</span>
+        </div>
+
+        <div class="now-details">
+          <span class="now-album" id="nowAlbum">—</span>
+          <h2 id="nowTitle">Nothing playing</h2>
+          <p class="now-artist" id="nowArtist">—</p>
+          <div class="now-tags" id="nowTags"></div>
+
+          <div class="now-progress">
+            <input class="range" id="nowSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Playback progress" />
+            <div class="now-times"><span id="nowCur">0:00</span><span id="nowDur">0:00</span></div>
+          </div>
+
+          <div class="now-controls">
+            <button class="icon-btn" id="nowShuffle" aria-label="Shuffle" title="Shuffle"><svg class="icon"><use href="#i-shuffle"></use></svg></button>
+            <button class="icon-btn" id="nowPrev" aria-label="Previous track" title="Previous"><svg class="icon"><use href="#i-prev"></use></svg></button>
+            <button class="now-play" id="nowPlay" aria-label="Play" title="Play / pause"><svg class="icon"><use href="#i-play"></use></svg></button>
+            <button class="icon-btn" id="nowNext" aria-label="Next track" title="Next"><svg class="icon"><use href="#i-next"></use></svg></button>
+            <button class="icon-btn" id="nowRepeat" aria-label="Repeat" title="Repeat"><svg class="icon"><use href="#i-repeat"></use></svg></button>
+          </div>
+
+          <div class="now-bottom">
+            <button class="now-fav" id="nowFav"><svg class="icon"><use href="#i-heart"></use></svg><span>Save</span></button>
+            <div class="now-vol">
+              <button class="icon-btn" id="nowMute" aria-label="Mute" title="Mute"><svg class="icon"><use href="#i-volume"></use></svg></button>
+              <input class="range" id="nowVolume" type="range" min="0" max="100" step="1" value="80" aria-label="Volume" />
+            </div>
+          </div>
+
+          <div class="now-queue">
+            <span class="now-queue-head">Up next</span>
+            <div id="nowQueue"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <input type="file" id="fileInput" accept="audio/*" multiple hidden />
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

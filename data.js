@@ -1,8 +1,17 @@
 /* Aurora — track catalogue.
  * Audio: royalty-free demo tracks from SoundHelix (https://www.soundhelix.com).
  * Cover art is generated in CSS from the `c1` / `c2` gradient stops.
+ * `category` groups the regional sections on the library page.
  */
+window.CATEGORIES = [
+  { id: 'bollywood', name: 'Bollywood songs', tagline: 'Filmy melodies, love songs & dance numbers' },
+  { id: 'haryanvi', name: 'Haryanvi songs', tagline: 'Desi beats straight out of Haryana' },
+  { id: 'bhojpuri', name: 'Bhojpuri songs', tagline: 'Folk rhythms, sohar and festive anthems' },
+  { id: 'punjabi', name: 'Punjabi songs', tagline: 'Bhangra bangers and mellow pind vibes' }
+];
+
 window.CATALOG = [
+  /* ------------------------------- global ------------------------------- */
   {
     id: 'track-1',
     title: 'Midnight Drive',
@@ -134,5 +143,205 @@ window.CATALOG = [
     c1: '#7c3aed',
     c2: '#22c55e',
     src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3'
+  },
+
+  /* ------------------------------ bollywood ----------------------------- */
+  {
+    id: 'bol-1',
+    title: 'Tere Bina',
+    artist: 'Aarav Mehta',
+    album: 'Dil Ke Raaste',
+    genre: 'Filmi',
+    year: 2025,
+    category: 'bollywood',
+    c1: '#f43f5e',
+    c2: '#f59e0b',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3'
+  },
+  {
+    id: 'bol-2',
+    title: 'Saanson Ki Dhun',
+    artist: 'Naina Verma',
+    album: 'Rooh',
+    genre: 'Romantic',
+    year: 2024,
+    category: 'bollywood',
+    c1: '#a21caf',
+    c2: '#f472b6',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+  },
+  {
+    id: 'bol-3',
+    title: 'Mumbai Nights',
+    artist: 'Rohan Iyer',
+    album: 'City of Dreams',
+    genre: 'Dance',
+    year: 2026,
+    category: 'bollywood',
+    c1: '#4c1d95',
+    c2: '#f97316',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3'
+  },
+  {
+    id: 'bol-4',
+    title: 'Ishq Ka Rang',
+    artist: 'Simran Kapoor',
+    album: 'Rangreza',
+    genre: 'Filmi',
+    year: 2023,
+    category: 'bollywood',
+    c1: '#be123c',
+    c2: '#7c3aed',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3'
+  },
+
+  /* ------------------------------- haryanvi ----------------------------- */
+  {
+    id: 'har-1',
+    title: 'Chhori Haryanvi',
+    artist: 'Deepak Ahlawat',
+    album: 'Desi Tashan',
+    genre: 'Desi Pop',
+    year: 2025,
+    category: 'haryanvi',
+    c1: '#ea580c',
+    c2: '#facc15',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3'
+  },
+  {
+    id: 'har-2',
+    title: 'Jhajjar Road',
+    artist: 'Ankit Boora',
+    album: 'Roadways',
+    genre: 'Folk Rap',
+    year: 2024,
+    category: 'haryanvi',
+    c1: '#15803d',
+    c2: '#facc15',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+  },
+  {
+    id: 'har-3',
+    title: 'Dil Mera Haryana',
+    artist: 'Pooja Rathi',
+    album: 'Mitti',
+    genre: 'Desi Pop',
+    year: 2026,
+    category: 'haryanvi',
+    c1: '#b91c1c',
+    c2: '#f59e0b',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3'
+  },
+  {
+    id: 'har-4',
+    title: 'Tau Ka Thumka',
+    artist: 'Vikram Sirohi',
+    album: 'Chaudhary Beats',
+    genre: 'Dance',
+    year: 2023,
+    category: 'haryanvi',
+    c1: '#7c2d12',
+    c2: '#f59e0b',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3'
+  },
+
+  /* ------------------------------- bhojpuri ----------------------------- */
+  {
+    id: 'bho-1',
+    title: 'Bhojpuriya Raja',
+    artist: 'Manish Yadav',
+    album: 'Ganga Kinare',
+    genre: 'Bhojpuri Pop',
+    year: 2025,
+    category: 'bhojpuri',
+    c1: '#0d9488',
+    c2: '#f59e0b',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3'
+  },
+  {
+    id: 'bho-2',
+    title: 'Piya Tohra Bina',
+    artist: 'Kavita Devi',
+    album: 'Sohar',
+    genre: 'Folk',
+    year: 2024,
+    category: 'bhojpuri',
+    c1: '#db2777',
+    c2: '#f59e0b',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+  },
+  {
+    id: 'bho-3',
+    title: 'Chhath Ghat',
+    artist: 'Sunita Rai',
+    album: 'Usha Arghya',
+    genre: 'Devotional',
+    year: 2026,
+    category: 'bhojpuri',
+    c1: '#ca8a04',
+    c2: '#ea580c',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3'
+  },
+  {
+    id: 'bho-4',
+    title: 'Holi Ke Rang',
+    artist: 'Ravi Chauhan',
+    album: 'Fagua',
+    genre: 'Festive',
+    year: 2023,
+    category: 'bhojpuri',
+    c1: '#c026d3',
+    c2: '#facc15',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3'
+  },
+
+  /* -------------------------------- punjabi ----------------------------- */
+  {
+    id: 'pun-1',
+    title: 'Pind Diyan Galiyan',
+    artist: 'Jass Dhillon',
+    album: 'Pind',
+    genre: 'Punjabi Folk',
+    year: 2026,
+    category: 'punjabi',
+    c1: '#0ea5e9',
+    c2: '#22c55e',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3'
+  },
+  {
+    id: 'pun-2',
+    title: 'Bhangra Nights',
+    artist: 'Guri Sandhu',
+    album: 'Dhol Di Awaaz',
+    genre: 'Bhangra',
+    year: 2025,
+    category: 'punjabi',
+    c1: '#f59e0b',
+    c2: '#dc2626',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3'
+  },
+  {
+    id: 'pun-3',
+    title: 'Sohna Munda',
+    artist: 'Simar Gill',
+    album: 'Gabru',
+    genre: 'Punjabi Pop',
+    year: 2024,
+    category: 'punjabi',
+    c1: '#7c3aed',
+    c2: '#22d3ee',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3'
+  },
+  {
+    id: 'pun-4',
+    title: 'Tere Naal',
+    artist: 'Nav Kaur',
+    album: 'Ishq',
+    genre: 'Romantic',
+    year: 2026,
+    category: 'punjabi',
+    c1: '#be185d',
+    c2: '#fb923c',
+    src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3'
   }
 ];

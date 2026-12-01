@@ -8,7 +8,9 @@ A responsive, premium-looking music player built with **vanilla HTML, CSS and Ja
 
 - **Full playback control** — play, pause, next, previous, seek, volume/mute.
 - **Queue modes** — shuffle and repeat (`off` / `all` / `one`).
-- **12-track catalogue** ready to play, with generated gradient cover art.
+- **Full-screen Now Playing page** — tap the song that is currently playing (list row, language card or the player artwork) and it opens with that song's artwork blurred across the background, big cover, tags, scrubber, transport controls, volume and an “Up next” queue. Close with the chevron or `Esc`.
+- **Language sections** — Bollywood, Haryanvi, Bhojpuri and Punjabi rows, each with four songs, a heart on every cover and a “Play all” button.
+- **28-track catalogue** ready to play, with generated gradient cover art.
 - **Dynamic song listing** — search by title, artist, album or genre; “Play all” and “Shuffle” actions.
 - **Favorites category** — heart any track, persisted in `localStorage`, with its own view.
 - **Recently played** — listening history ordered newest first.
@@ -36,14 +38,15 @@ Then open <http://localhost:5500>.
 ## Project structure
 
 ```
-index.html   markup + inline SVG icon sprite
-styles.css   design system, layout and responsive rules
-data.js      the track catalogue (title, artist, album, gradient, audio URL)
+index.html   markup + inline SVG icon sprite (player bar, Now Playing page)
+styles.css   design system, layout, language sections and responsive rules
+data.js      the track catalogue + language categories
 app.js       player engine, state, rendering, favorites, tracking, imports
 ```
 
 ## Notes
 
-- Demo audio is streamed from [SoundHelix](https://www.soundhelix.com) (royalty-free) and needs an internet connection.
+- Demo audio is streamed from [SoundHelix](https://www.soundhelix.com) (royalty-free) and needs an internet connection. The regional songs are demo entries with original titles/artists; the free audio pool is shared across some of them.
+- Cover art is generated from gradients, so the Now Playing background uses the song's own artwork colours.
 - Favorites, play counts and listening time live in `localStorage`; imported audio files are stored in IndexedDB on your device only.
 - Keyboard shortcuts: `Space` play/pause, `←/→` seek 5s, `↑/↓` volume, `M` mute, `N` next, `P` previous, `/` search.
