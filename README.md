@@ -1,0 +1,49 @@
+# Aurora — Premium Music Player
+
+A responsive, premium-looking music player built with **vanilla HTML, CSS and JavaScript** — no frameworks, no build step.
+
+![status](https://img.shields.io/badge/status-live-8b5cf6) ![stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-f472b6)
+
+## Features
+
+- **Full playback control** — play, pause, next, previous, seek, volume/mute.
+- **Queue modes** — shuffle and repeat (`off` / `all` / `one`).
+- **12-track catalogue** ready to play, with generated gradient cover art.
+- **Dynamic song listing** — search by title, artist, album or genre; “Play all” and “Shuffle” actions.
+- **Favorites category** — heart any track, persisted in `localStorage`, with its own view.
+- **Recently played** — listening history ordered newest first.
+- **Song tracking / stats** — per-track play counts shown in the list, total plays, time listened and your top track.
+- **Add your own songs** — import audio files; they are stored in IndexedDB so they survive reloads, and can be removed again.
+- **Responsive design** — desktop sidebar, tablet and mobile layouts with bottom navigation, plus keyboard and OS media-key support.
+- **Accessible touches** — focus states, ARIA labels, reduced-motion support.
+
+## Run it
+
+Any static server works:
+
+```bash
+# Python 3
+python3 -m http.server 5500
+
+# or Bun
+bunx serve .
+```
+
+Then open <http://localhost:5500>.
+
+> Opening `index.html` directly from disk mostly works, but IndexedDB/local file import behaves best when served over HTTP.
+
+## Project structure
+
+```
+index.html   markup + inline SVG icon sprite
+styles.css   design system, layout and responsive rules
+data.js      the track catalogue (title, artist, album, gradient, audio URL)
+app.js       player engine, state, rendering, favorites, tracking, imports
+```
+
+## Notes
+
+- Demo audio is streamed from [SoundHelix](https://www.soundhelix.com) (royalty-free) and needs an internet connection.
+- Favorites, play counts and listening time live in `localStorage`; imported audio files are stored in IndexedDB on your device only.
+- Keyboard shortcuts: `Space` play/pause, `←/→` seek 5s, `↑/↓` volume, `M` mute, `N` next, `P` previous, `/` search.

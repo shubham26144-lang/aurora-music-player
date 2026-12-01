@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Aurora — a responsive premium music player with favorites, queues and listening stats. Built with vanilla HTML, CSS and JavaScript." />
+  <title>Aurora — Premium Music Player</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%238b5cf6'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='none' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a.6.6 0 0 0 .92.5l10.9-6.86a.6.6 0 0 0 0-1.02L8.92 4.64A.6.6 0 0 0 8 5.14Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.4v15H7zM13.6 4.5H17v15h-3.4z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2.2v14H6zM19 5.6v12.8a.6.6 0 0 1-.93.5l-8.7-6.4a.6.6 0 0 1 0-1l8.7-6.4a.6.6 0 0 1 .93.5Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M15.8 5H18v14h-2.2zM5 5.6v12.8a.6.6 0 0 0 .93.5l8.7-6.4a.6.6 0 0 0 0-1l-8.7-6.4A.6.6 0 0 0 5 5.6Z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M17 3.3 21 6.5l-4 3.2V7.8h-2.1c-1 0-1.7.4-2.4 1.3l-1.2 1.5-1.2-1.6 1-1.3C12.3 6.4 13.6 5.7 15 5.7H17V3.3ZM3 5.7h2.6c1.4 0 2.7.7 3.9 2.1l4.7 6.1c.7.9 1.4 1.3 2.4 1.3H21v2.4h-4.4c-1.4 0-2.7-.7-3.9-2.1L8 9.4C7.3 8.5 6.6 8.1 5.6 8.1H3V5.7Zm14 9.2 4 3.2-4 3.2v-2.5h-1.6c-.7 0-1.3-.2-1.8-.6l1.5-2c.4.2.7.3 1.1.3H17v-1.6ZM3 16.2h2.6c.6 0 1.1-.1 1.6-.4l1.4-1.8 1.3 1.7-1.1 1.4c-1.1 1.2-2.2 1.8-3.5 1.8H3v-2.7Z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 4h9a4 4 0 0 1 4 4v3h-2.2V8a1.8 1.8 0 0 0-1.8-1.8H7V9.5L2.8 6 7 2.5V4Zm10 16H8a4 4 0 0 1-4-4v-3h2.2v3A1.8 1.8 0 0 0 8 17.8h9V14.5L21.2 18 17 21.5V20Z"/></symbol>
+    <symbol id="i-repeat-one" viewBox="0 0 24 24"><path d="M7 4h9a4 4 0 0 1 4 4v3h-2.2V8a1.8 1.8 0 0 0-1.8-1.8H7V9.5L2.8 6 7 2.5V4Zm10 16H8a4 4 0 0 1-4-4v-3h2.2v3A1.8 1.8 0 0 0 8 17.8h9V14.5L21.2 18 17 21.5V20Z"/><path d="M12.4 10.2 10 11.7l.6 1.1.8-.4v2.6h1.3v-4.8h-.3Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4 3.9 12.6a5 5 0 0 1 0-7.2 5.2 5.2 0 0 1 7.3 0l.8.8.8-.8a5.2 5.2 0 0 1 7.3 0 5 5 0 0 1 0 7.2L12 20.4Zm-6.7-8.6L12 18.3l6.7-6.5a3.4 3.4 0 0 0 0-4.9 3.5 3.5 0 0 0-5 0L12 8.6l-1.7-1.7a3.5 3.5 0 0 0-5 0 3.4 3.4 0 0 0 0 4.9Z"/></symbol>
+    <symbol id="i-heart-filled" viewBox="0 0 24 24"><path d="M12 20.6 3.7 12.5a5.3 5.3 0 0 1 0-7.5 5.4 5.4 0 0 1 7.7 0l.6.6.6-.6a5.4 5.4 0 0 1 7.7 0 5.3 5.3 0 0 1 0 7.5L12 20.6Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.2h3.2L12 5v14l-4.8-4.2H4V9.2Zm11.4-1.6a5.6 5.6 0 0 1 0 8.8l-1.3-1.6a3.6 3.6 0 0 0 0-5.6l1.3-1.6Zm2.5-3a9.4 9.4 0 0 1 0 14.8L16.6 18a7.4 7.4 0 0 0 0-12l1.3-1.7Z"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.2h3.2L12 5v14l-4.8-4.2H4V9.2Zm13.6.3 1.5 1.5-2 2 2 2-1.5 1.5-2-2-2 2-1.5-1.5 2-2-2-2 1.5-1.5 2 2 2-2Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.6 3.5a7.1 7.1 0 1 1 0 14.2 7.1 7.1 0 0 1 0-14.2Zm0 2a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2Zm6 10.6 5 5-1.4 1.4-5-5 1.4-1.4Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4.5h2v6.5H19.5v2H13v6.5h-2V13H4.5v-2H11V4.5Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M20 3.6v11.9a3.9 3.9 0 1 1-2-3.4V6.9l-7.4 1.6v9.4a3.9 3.9 0 1 1-2-3.4V6.6L20 3.6Z"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 3.8h2v16.4H4V3.8Zm4 0h2v16.4H8V3.8Zm5.1.5 1.9-.5 3.9 15.6-1.9.5L13.1 4.3Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 1 1 0 17.2 8.6 8.6 0 0 1 0-17.2Zm0 2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm-.9 2.4h1.8v5l3.3 2-1 1.6-4.1-2.5V7.8Z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 13.5h3.2V20H4v-6.5Zm6.4-9.5h3.2v16h-3.2V4Zm6.4 5h3.2V20h-3.2V9Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9.5 3.5h5l.6 1.5H19v2H5v-2h3.9l.6-1.5ZM6.5 8.5h11l-.8 11.2a1.6 1.6 0 0 1-1.6 1.5H8.9a1.6 1.6 0 0 1-1.6-1.5L6.5 8.5Zm3.2 2.2.3 7.8h1.6l-.3-7.8H9.7Zm4.4 0-.3 7.8h1.6l.3-7.8h-1.6Z"/></symbol>
+  </svg>
+
+  <div class="aurora-bg" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span><span class="glow glow-3"></span></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="#i-music"></use></svg></span>
+        <span class="brand-text"><strong>Aurora</strong><small>premium sound</small></span>
+      </div>
+
+      <nav class="nav" aria-label="Sections">
+        <button class="nav-item is-active" data-view="library">
+          <svg class="icon"><use href="#i-library"></use></svg><span>Your library</span>
+          <span class="nav-count" id="countLibrary">0</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <svg class="icon"><use href="#i-heart"></use></svg><span>Favorites</span>
+          <span class="nav-count" id="countFavorites">0</span>
+        </button>
+        <button class="nav-item" data-view="recent">
+          <svg class="icon"><use href="#i-clock"></use></svg><span>Recently played</span>
+        </button>
+      </nav>
+
+      <div class="side-card">
+        <div class="side-card-head">
+          <svg class="icon"><use href="#i-chart"></use></svg><span>Listening stats</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-value" id="statTime">0m</span>
+          <span class="stat-label">time listened</span>
+        </div>
+        <div class="stat-grid">
+          <div><strong id="statPlays">0</strong><small>plays</small></div>
+          <div><strong id="statTracks">0</strong><small>tracks</small></div>
+          <div><strong id="statFavs">0</strong><small>favorites</small></div>
+        </div>
+        <p class="side-top"><span>Top track</span><strong id="statTop">—</strong></p>
+      </div>
+
+      <div class="side-hint">
+        <kbd>Space</kbd> play / pause &nbsp;·&nbsp; <kbd>←</kbd><kbd>→</kbd> seek
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <label class="search">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="searchInput" type="search" placeholder="Search songs, artists, albums…" aria-label="Search library" autocomplete="off" />
+        </label>
+        <div class="topbar-actions">
+          <button class="btn btn-soft" id="addSongsBtn">
+            <svg class="icon"><use href="#i-plus"></use></svg><span>Add songs</span>
+          </button>
+          <div class="avatar" title="Signed in">A</div>
+        </div>
+      </header>
+
+      <section class="hero" id="hero" aria-label="Featured track"></section>
+
+      <section class="content">
+        <div class="section-head">
+          <div>
+            <h2 id="viewTitle">Your library</h2>
+            <p id="viewSub">All tracks in your collection</p>
+          </div>
+          <div class="view-tools">
+            <button class="chip" id="playAllBtn"><svg class="icon"><use href="#i-play"></use></svg><span>Play all</span></button>
+            <button class="chip" id="shuffleAllBtn"><svg class="icon"><use href="#i-shuffle"></use></svg><span>Shuffle</span></button>
+          </div>
+        </div>
+
+        <div class="track-list" id="trackList" role="list"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player" id="player">
+    <div class="player-inner">
+      <div class="np">
+        <div class="np-art" id="npArt" style="--c1:#8b5cf6;--c2:#f472b6"><span id="npInitials">—</span><i class="np-pulse"></i></div>
+        <div class="np-text">
+          <span class="np-title" id="npTitle">Nothing playing</span>
+          <span class="np-artist" id="npArtist">Pick a track to begin</span>
+        </div>
+        <button class="icon-btn np-fav" id="npFav" aria-label="Toggle favorite" disabled>
+          <svg class="icon"><use href="#i-heart"></use></svg>
+        </button>
+      </div>
+
+      <div class="player-center">
+        <div class="controls">
+          <button class="icon-btn" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">
+            <svg class="icon"><use href="#i-shuffle"></use></svg>
+          </button>
+          <button class="icon-btn" id="prevBtn" aria-label="Previous track" title="Previous">
+            <svg class="icon"><use href="#i-prev"></use></svg>
+          </button>
+          <button class="play-btn" id="playBtn" aria-label="Play" title="Play / pause">
+            <svg class="icon"><use href="#i-play"></use></svg>
+          </button>
+          <button class="icon-btn" id="nextBtn" aria-label="Next track" title="Next">
+            <svg class="icon"><use href="#i-next"></use></svg>
+          </button>
+          <button class="icon-btn" id="repeatBtn" aria-label="Repeat" title="Repeat">
+            <svg class="icon"><use href="#i-repeat"></use></svg>
+          </button>
+        </div>
+        <div class="progress">
+          <span class="time" id="curTime">0:00</span>
+          <input class="range" id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Playback progress" />
+          <span class="time" id="durTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="player-right">
+        <button class="icon-btn" id="muteBtn" aria-label="Mute" title="Mute">
+          <svg class="icon"><use href="#i-volume"></use></svg>
+        </button>
+        <input class="range range-vol" id="volume" type="range" min="0" max="100" step="1" value="80" aria-label="Volume" />
+      </div>
+    </div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Sections">
+    <button class="mnav-item is-active" data-view="library"><svg class="icon"><use href="#i-library"></use></svg><span>Library</span></button>
+    <button class="mnav-item" data-view="favorites"><svg class="icon"><use href="#i-heart"></use></svg><span>Favorites</span></button>
+    <button class="mnav-item" data-view="recent"><svg class="icon"><use href="#i-clock"></use></svg><span>Recent</span></button>
+    <button class="mnav-item" id="mAddBtn"><svg class="icon"><use href="#i-plus"></use></svg><span>Add</span></button>
+  </nav>
+
+  <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
