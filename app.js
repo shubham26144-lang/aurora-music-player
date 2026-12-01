@@ -1102,5 +1102,15 @@
     syncMediaSession(getTrack(state.currentId));
   }
 
+  /* ------------------------- public hooks (voice) ------------------------- */
+  window.AuroraApp = {
+    getTracks: () => state.tracks.map((t) => ({ id: t.id, title: t.title, artist: t.artist, album: t.album })),
+    play: (id) => {
+      playTrack(id);
+      openNowPlaying();
+    },
+    toast: (message) => toast(message)
+  };
+
   init();
 })();

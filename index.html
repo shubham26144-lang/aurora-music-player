@@ -32,6 +32,7 @@
     <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 3.8h2v16.4H4V3.8Zm4 0h2v16.4H8V3.8Zm5.1.5 1.9-.5 3.9 15.6-1.9.5L13.1 4.3Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3.4a8.6 8.6 0 1 1 0 17.2 8.6 8.6 0 0 1 0-17.2Zm0 2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm-.9 2.4h1.8v5l3.3 2-1 1.6-4.1-2.5V7.8Z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 13.5h3.2V20H4v-6.5Zm6.4-9.5h3.2v16h-3.2V4Zm6.4 5h3.2V20h-3.2V9Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14.6a3.6 3.6 0 0 0 3.6-3.6V6.2a3.6 3.6 0 1 0-7.2 0V11A3.6 3.6 0 0 0 12 14.6Zm5.4-3.6a5.4 5.4 0 0 1-4.4 5.3v3h2.8V21H8.2v-1.7H11v-3a5.4 5.4 0 0 1-4.4-5.3h1.8a3.6 3.6 0 0 0 7.2 0h1.8Z"/></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M12 15.2 5.1 8.3l1.5-1.5L12 12.2l5.4-5.4 1.5 1.5-6.9 6.9Z"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M9.5 3.5h5l.6 1.5H19v2H5v-2h3.9l.6-1.5ZM6.5 8.5h11l-.8 11.2a1.6 1.6 0 0 1-1.6 1.5H8.9a1.6 1.6 0 0 1-1.6-1.5L6.5 8.5Zm3.2 2.2.3 7.8h1.6l-.3-7.8H9.7Zm4.4 0-.3 7.8h1.6l.3-7.8h-1.6Z"/></symbol>
   </svg>
@@ -83,11 +84,17 @@
 
     <main class="main">
       <header class="topbar">
-        <label class="search">
+        <div class="search">
           <svg class="icon"><use href="#i-search"></use></svg>
           <input id="searchInput" type="search" placeholder="Search songs, artists, albums…" aria-label="Search library" autocomplete="off" />
-        </label>
+          <button class="mic-btn" id="voiceBtn" title="Ask Aurora which song to play" aria-label="Ask Aurora by voice which song to play">
+            <svg class="icon"><use href="#i-mic"></use></svg>
+          </button>
+        </div>
         <div class="topbar-actions">
+          <button class="wake-btn" id="wakeBtn" aria-pressed="false" title="Listen for “Hi Aurora”">
+            <span class="wake-dot" aria-hidden="true"></span><span class="wake-label">Hi Aurora</span>
+          </button>
           <button class="btn btn-soft" id="addSongsBtn">
             <svg class="icon"><use href="#i-plus"></use></svg><span>Add songs</span>
           </button>
@@ -224,9 +231,20 @@
   </div>
 
   <input type="file" id="fileInput" accept="audio/*" multiple hidden />
+  <div class="voice" id="voicePanel" aria-hidden="true">
+    <div class="voice-card" role="dialog" aria-modal="true" aria-label="Aurora voice assistant">
+      <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="voice-title" id="voiceStatus">Hi, I’m Aurora</p>
+      <p class="voice-hint" id="voiceHint">Which song would you like to play?</p>
+      <p class="voice-transcript" id="voiceTranscript"></p>
+      <button class="btn-ghost" id="voiceCancel">Cancel</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
+  <script src="voice.js"></script>
 </body>
 </html>
